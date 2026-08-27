@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#010102" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="一个简单、匿名的客户意见收集页面。无需注册，几分钟即可完成反馈。"
+    />
+    <title>客户意见收集</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#feedback-form">跳到意见表单</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="返回页面顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M6.75 4.5h10.5A2.25 2.25 0 0 1 19.5 6.75v6.5a2.25 2.25 0 0 1-2.25 2.25h-4.7l-3.92 3.08a.75.75 0 0 1-1.21-.59V15.5h-.67a2.25 2.25 0 0 1-2.25-2.25v-6.5A2.25 2.25 0 0 1 6.75 4.5Z" />
+              <path d="M8 9h8M8 12h5" />
+            </svg>
+          </span>
+          <span data-site-name>听见</span>
+        </a>
+        <span class="privacy-chip">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M6.5 8V6.5a3.5 3.5 0 1 1 7 0V8m-8 0h9a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+          </svg>
+          匿名反馈
+        </span>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span aria-hidden="true"></span> 你的声音很重要</p>
+          <h1 id="page-title">帮我们把下一次体验，做得更好。</h1>
+          <p class="lead" data-site-subtitle>
+            无论是一个小建议、一次不顺畅的体验，还是一句肯定，我们都会认真阅读。
+          </p>
+        </div>
+
+        <ul class="trust-list" aria-label="提交说明">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+            无需注册或登录
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            大约 2 分钟完成
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-3.5 7-10V5l-7-3-7 3v6c0 6.5 7 10 7 10Z" /></svg>
+            联系方式完全选填
+          </li>
+        </ul>
+      </section>
+
+      <section class="feedback-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">反馈表单</p>
+            <h2 id="form-title">想告诉我们什么？</h2>
+          </div>
+          <span class="required-note"><span aria-hidden="true">*</span> 为必填项</span>
+        </div>
+
+        <form id="feedback-form" novalidate>
+          <input type="hidden" name="subject" value="收到一条新的客户意见" />
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden />
+
+          <fieldset class="form-group category-fieldset">
+            <legend>这更像是</legend>
+            <div class="segmented-options">
+              <label>
+                <input type="radio" name="category" value="建议" checked />
+                <span>建议</span>
+              </label>
+              <label>
+                <input type="radio" name="category" value="遇到问题" />
+                <span>遇到问题</span>
+              </label>
+              <label>
+                <input type="radio" name="category" value="表扬" />
+                <span>表扬</span>
+              </label>
+              <label>
+                <input type="radio" name="category" value="其他" />
+                <span>其他</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="message">具体内容 <span aria-hidden="true">*</span></label>
+              <span id="character-count" class="character-count" aria-live="polite">0 / 2000</span>
+            </div>
+            <textarea
+              id="message"
+              name="message"
+              rows="7"
+              minlength="10"
+              maxlength="2000"
+              required
+              aria-describedby="message-hint message-error"
+              placeholder="发生了什么？你希望我们怎样改进？"
+            ></textarea>
+            <p id="message-hint" class="field-hint">请至少填写 10 个字，具体一点会更有帮助。</p>
+            <p id="message-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="optional-grid">
+            <div class="form-group">
+              <label for="name">怎么称呼你 <span class="optional">选填</span></label>
+              <input id="name" name="name" type="text" maxlength="60" autocomplete="name" placeholder="例如：王女士" />
+            </div>
+            <div class="form-group">
+              <label for="email">回复邮箱 <span class="optional">选填</span></label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                maxlength="120"
+                inputmode="email"
+                autocomplete="email"
+                aria-describedby="email-hint email-error"
+                placeholder="name@example.com"
+              />
+              <p id="email-hint" class="field-hint">仅在需要进一步沟通时使用。</p>
+              <p id="email-error" class="field-error" hidden></p>
+            </div>
+          </div>
+
+          <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+          <div class="form-footer">
+            <p>提交即表示你同意我们为改进服务而处理这条反馈。</p>
+            <button id="submit-button" type="submit">
+              <span class="button-label">提交意见</span>
+              <svg class="button-arrow" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h12m-4-4 4 4-4 4" />
+              </svg>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <div id="success-panel" class="success-panel" tabindex="-1" hidden>
+          <span class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9" /></svg>
+          </span>
+          <p class="step-label">提交成功</p>
+          <h2>谢谢，我们已经收到。</h2>
+          <p>你的意见会由团队直接阅读。如果留下了邮箱，我们可能会与你进一步联系。</p>
+          <button id="submit-another" class="secondary-button" type="button">再提交一条</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="current-year"></span> <span data-site-name>听见</span></p>
+      <p>每一条意见，都会被认真对待。</p>
+    </footer>
+  </body>
+</html>
+
